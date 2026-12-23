@@ -1,0 +1,223 @@
+{
+  "schema": "balance-level/1",
+  "id": "LVL-04-06",
+  "chapter": "CHAP-04",
+  "index": 6,
+  "titleKey": "level.LVL-04-06.title",
+  "title": "The First Balance",
+  "tier": "Expert",
+  "type": "Story-Boss",
+  "slipEnabled": true,
+  "winEnabled": true,
+  "estimatedMinutes": 10,
+  "actionBudget": 12,
+  "minSolutionActions": 6,
+  "music": "MUS-010",
+  "storyBefore": [],
+  "storyAfter": ["STB-028"],
+  "restorationMilestone": "RESTORE-08",
+  "beams": [
+    {
+      "id": "B0",
+      "pivot": 0,
+      "pivotAllowed": [0],
+      "fixedTorqueCenti": -600,
+      "stressLimitCenti": 1800,
+      "toleranceCenti": 50
+    },
+    {
+      "id": "B1",
+      "pivot": 0,
+      "pivotAllowed": [0],
+      "fixedTorqueCenti": 800,
+      "stressLimitCenti": 1800,
+      "toleranceCenti": 50
+    },
+    {
+      "id": "B2",
+      "pivot": 0,
+      "pivotAllowed": [0],
+      "fixedTorqueCenti": 200,
+      "stressLimitCenti": 1800,
+      "toleranceCenti": 50
+    },
+    {
+      "id": "B3",
+      "pivot": 0,
+      "pivotAllowed": [0],
+      "fixedTorqueCenti": 300,
+      "stressLimitCenti": 1800,
+      "toleranceCenti": 50
+    }
+  ],
+  "objects": [
+    {
+      "id": "counterweight_a",
+      "kind": "Counterweight",
+      "beam": "B0",
+      "startSlot": 1,
+      "allowedSlots": [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6],
+      "baseMassCenti": 300,
+      "canLift": false,
+      "pinned": false,
+      "shards": []
+    },
+    {
+      "id": "heart_house",
+      "kind": "MemoryVessel",
+      "beam": "B1",
+      "startSlot": -2,
+      "allowedSlots": [-2],
+      "baseMassCenti": 200,
+      "canLift": false,
+      "pinned": true,
+      "shards": [
+        {
+          "id": "heart_house_s1",
+          "type": "Burden",
+          "deltaCenti": 200,
+          "required": true,
+          "optional": false,
+          "cage": "C1"
+        }
+      ]
+    },
+    {
+      "id": "heart_stone",
+      "kind": "MemoryVessel",
+      "beam": "B2",
+      "startSlot": -2,
+      "allowedSlots": [-2],
+      "baseMassCenti": 500,
+      "canLift": false,
+      "pinned": true,
+      "shards": [
+        {
+          "id": "heart_stone_s2",
+          "type": "Release",
+          "deltaCenti": 0,
+          "required": true,
+          "optional": false,
+          "cage": "C1"
+        }
+      ]
+    },
+    {
+      "id": "crate_b",
+      "kind": "Counterweight",
+      "beam": "B2",
+      "startSlot": 0,
+      "allowedSlots": [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6],
+      "baseMassCenti": 200,
+      "canLift": false,
+      "pinned": false,
+      "shards": []
+    }
+  ],
+  "living": [
+    {
+      "id": "pip",
+      "characterId": "CH-03",
+      "beam": "B3",
+      "baseMassCenti": 200,
+      "canLift": true,
+      "anchorSlots": [3],
+      "startAnchor": null,
+      "shards": [
+        {
+          "id": "pip_s1",
+          "type": "Radiant",
+          "deltaCenti": -300,
+          "required": true,
+          "optional": false,
+          "cage": null
+        }
+      ]
+    }
+  ],
+  "bells": [
+    {
+      "id": "bell_pip",
+      "living": "pip",
+      "beam": "B3"
+    }
+  ],
+  "links": [
+    {
+      "id": "L0",
+      "beamIds": ["B0"],
+      "target": "cage_C1"
+    },
+    {
+      "id": "L1",
+      "beamIds": ["B0", "B1", "B2"],
+      "target": "first_balance"
+    }
+  ],
+  "cages": [
+    {
+      "id": "C1",
+      "linkId": "L0",
+      "shardIds": ["heart_house_s1", "heart_stone_s2"]
+    }
+  ],
+  "goals": {
+    "requiredLinkIds": ["L1"],
+    "requiredBalanceBeams": ["B3"],
+    "requiredShards": ["heart_house_s1", "heart_stone_s2", "pip_s1"],
+    "requiredPlacements": [],
+    "anyOf": null
+  },
+  "lensPosts": [
+    {
+      "id": "LP0",
+      "beam": "B0",
+      "x": -3
+    },
+    {
+      "id": "LP1",
+      "beam": "B1",
+      "x": -3
+    },
+    {
+      "id": "LP2",
+      "beam": "B2",
+      "x": -3
+    },
+    {
+      "id": "LP3",
+      "beam": "B3",
+      "x": -3
+    }
+  ],
+  "optionalShardCount": 0,
+  "hintSolution": [
+    {
+      "action": "moveObject",
+      "entity": "counterweight_a",
+      "toSlot": 2
+    },
+    {
+      "action": "resonate",
+      "shard": "heart_house_s1"
+    },
+    {
+      "action": "resonate",
+      "shard": "heart_stone_s2"
+    },
+    {
+      "action": "moveObject",
+      "entity": "crate_b",
+      "toSlot": -1
+    },
+    {
+      "action": "inviteLiving",
+      "entity": "pip",
+      "anchorTo": 3
+    },
+    {
+      "action": "resonate",
+      "shard": "pip_s1"
+    }
+  ]
+}

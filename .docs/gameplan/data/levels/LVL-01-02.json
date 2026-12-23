@@ -1,0 +1,87 @@
+{
+  "schema": "balance-level/1",
+  "id": "LVL-01-02",
+  "chapter": "CHAP-01",
+  "index": 2,
+  "titleKey": "level.LVL-01-02.title",
+  "title": "The Music Box",
+  "tier": "Tutorial",
+  "type": "Tutorial",
+  "slipEnabled": false,
+  "winEnabled": true,
+  "estimatedMinutes": 4,
+  "actionBudget": 6,
+  "minSolutionActions": 2,
+  "music": "MUS-006",
+  "storyBefore": [],
+  "storyAfter": ["STB-003"],
+  "restorationMilestone": "RESTORE-01",
+  "beams": [
+    {
+      "id": "B1",
+      "pivot": 0,
+      "pivotAllowed": [0],
+      "fixedTorqueCenti": 800,
+      "stressLimitCenti": 1800,
+      "toleranceCenti": 50
+    }
+  ],
+  "objects": [
+    {
+      "id": "music_box",
+      "kind": "MemoryVessel",
+      "beam": "B1",
+      "startSlot": -1,
+      "allowedSlots": [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6],
+      "baseMassCenti": 100,
+      "canLift": false,
+      "pinned": false,
+      "shards": [
+        {
+          "id": "music_box_s1",
+          "type": "Burden",
+          "deltaCenti": 300,
+          "required": true,
+          "optional": false,
+          "cage": null
+        }
+      ]
+    }
+  ],
+  "living": [],
+  "bells": [],
+  "links": [
+    {
+      "id": "L1",
+      "beamIds": ["B1"],
+      "target": "bridge_yard"
+    }
+  ],
+  "cages": [],
+  "goals": {
+    "requiredLinkIds": ["L1"],
+    "requiredBalanceBeams": [],
+    "requiredShards": ["music_box_s1"],
+    "requiredPlacements": [],
+    "anyOf": null
+  },
+  "lensPosts": [
+    {
+      "id": "LP1",
+      "beam": "B1",
+      "x": -3
+    }
+  ],
+  "optionalShardCount": 0,
+  "hintSolution": [
+    {
+      "action": "resonate",
+      "shard": "music_box_s1"
+    },
+    {
+      "action": "moveObject",
+      "entity": "music_box",
+      "toSlot": -2
+    }
+  ]
+}
