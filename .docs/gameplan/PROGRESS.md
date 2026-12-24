@@ -1,7 +1,7 @@
 # Progress — Balance Beam: The Weight of Memories
 
 Output root: `C:\Work\Game-dev\balance-beam\.docs\gameplan\`
-Repository: `WaterWheelSite/balance-beam` (private) · Branch: `main` · Date: 2026-12-23
+Repository: `WaterWheelSite/balance-beam` (public) · Branch: `main` · Date: 2026-12-23
 Mode: **one-go** — Checkpoints 1–3 completed in this run without waiting for `"continue"`, as the user explicitly authorized no approvals and requested the complete design + implementing plan in one go.
 Preset: **Standard** (ASM-001; DEC-001).
 

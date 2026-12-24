@@ -9,7 +9,7 @@ Source brief: user message "Balance Beam — The Weight of Memories" (FACT-USER,
 
 - Working title: **Balance Beam — The Weight of Memories**
 - One-line concept: A 2.5D side-view story puzzle in which Balan, a small mechanical caretaker, restores a floating world by uncovering what objects and people remember and balancing ancient beams whose loads are changed by those memories.
-- Repository: `WaterWheelSite/balance-beam` (private, created 2026-12-23; DEC-011).
+- Repository: `WaterWheelSite/balance-beam` (public, created 2026-12-23; DEC-011).
 - Profile version: 1.0 (Gate 1 complete; design package delivered in the same one-go run).
 - Status: design package complete (Gates 1–3 and 5); prototype and release verification `HOLD` pending real build evidence.
 
